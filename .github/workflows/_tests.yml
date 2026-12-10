@@ -159,7 +159,7 @@ jobs:
             DJANGO="git+https://github.com/django/django.git@main"
           fi
           pip install uv
-          uv pip install --system --upgrade setuptools codecov-cli $DJANGO
+          uv pip install --system --upgrade setuptools $DJANGO
         env:
           MATRIX_PYTHON_VERSION: ${{ matrix.python-version }}
           MATRIX_DJANGO_VERSION: ${{ matrix.django-version }}
