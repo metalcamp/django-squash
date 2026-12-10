@@ -26,7 +26,9 @@ jobs:
     permissions:
       id-token: write
       contents: write
-    environment: deploy
+    environment:
+      name: pypi
+      url: https://pypi.org/p/django-squash-ng
     needs: django-squash
     steps:
       - uses: actions/checkout@v4
@@ -58,5 +60,3 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           verbose: true
-          user: __token__
-          password: ${{ secrets.PYPI_API_TOKEN }}
