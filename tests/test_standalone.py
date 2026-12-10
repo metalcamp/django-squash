@@ -79,6 +79,9 @@ def download_and_extract_tar(url):
         with open(f"{tmp_dir}/diff.patch", "w") as f:
             f.write(SETTINGS_PY_DIFF)
         os.system(f"patch {tmp_dir}/mysite/settings.py {tmp_dir}/diff.patch")
+        # The tutorial's migrations were generated with AutoField; Django 6.0+ defaults to BigAutoField
+        with open(f"{tmp_dir}/mysite/settings.py", "a") as f:
+            f.write("\nDEFAULT_AUTO_FIELD = 'django.db.models.AutoField'\n")
 
         with chdir(tmp_dir):
             yield tmp_dir
