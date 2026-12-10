@@ -58,6 +58,7 @@ test = [
 [project.urls]
 homepage = "https://github.com/metalcamp/django-squash"
 upstream = "https://github.com/kingbuzzman/django-squash"
+changelog = "https://github.com/metalcamp/django-squash/releases"
 
 [tool.setuptools.packages.find]
 exclude = ["tests*", "docs*"]
