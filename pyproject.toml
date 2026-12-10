@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-squash-ng"
-version = "0.0.16"
+version = "0.0.17"
 description = "A migration squasher that doesn't care how Humpty Dumpty was put together."
 readme = "README.rst"
 keywords = ["django", "migration", "squashing", "squash"]
