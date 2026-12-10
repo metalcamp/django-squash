@@ -1,11 +1,7 @@
 rules:
   artipacked:
     ignore:
-      - release.yml:32:9
-  use-trusted-publishing:
-    ignore:
-      # TODO: fix this later..
-      - release.yml:58:9
+      - release.yml:34:9
   unpinned-uses:
     ignore: []
     config:
