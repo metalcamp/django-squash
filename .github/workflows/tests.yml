@@ -13,7 +13,7 @@ permissions:
 jobs:
   django-squash:
     name: Tests
-    uses: ./.github/workflows/_tests.yml
+    uses: $/.github/workflows/_tests.yml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:

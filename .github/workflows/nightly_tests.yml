@@ -14,7 +14,7 @@ permissions:
 jobs:
   nightly-tests:
     name: Django nightly
-    uses: ./.github/workflows/_tests.yml
+    uses: $/.github/workflows/_tests.yml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
