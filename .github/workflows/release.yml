@@ -60,3 +60,8 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           verbose: true
+      - name: Create GitHub release
+        if: steps.tagged.outputs.tagged == 0
+        run: gh release create "v$SQUASH_VERSION" dist/* --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
