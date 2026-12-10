@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib
+import importlib.metadata
 import importlib.util
 import inspect
 from pathlib import Path
@@ -9,7 +10,6 @@ import tomllib
 import warnings
 
 import black
-from django import VERSION as _DJANGO_FULL_VERSION
 import libcst
 from packaging.version import Version
 
@@ -68,14 +68,8 @@ for classifier in conf["project"]["classifiers"]:  # pragma: no cover
             globals()["PY" + version.replace(".", "")] = False
 
 current_python_version = Version(f"{sys.version_info.major}.{sys.version_info.minor}")
-pre_release_map = {"alpha": "a", "beta": "b", "rc": "rc"}
-# Extract the components of the tuple
-major, minor, micro, pre_release, pre_release_num = _DJANGO_FULL_VERSION
-# Get the corresponding identifier
-pre_release_identifier = pre_release_map.get(pre_release, "")
-# Construct the version string
-_DJANGO_VERSION = f"{major}.{minor}.{micro}{pre_release_identifier}.{pre_release_num}"
-current_django_version = Version(_DJANGO_VERSION)
+# Django 6.2 deprecates unpacking django.VERSION; the package metadata also marks main as a dev release
+current_django_version = Version(importlib.metadata.version("django"))
 
 globals()["DJ" + shorten_version(str(current_django_version).replace(".", ""))] = True
 globals()["PY" + shorten_version(str(current_python_version).replace(".", ""))] = True
