@@ -3,7 +3,7 @@ requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "django_squash"
+name = "django-squash-ng"
 version = "0.0.15"
 description = "A migration squasher that doesn't care how Humpty Dumpty was put together."
 readme = "README.rst"
@@ -56,7 +56,8 @@ test = [
 ]
 
 [project.urls]
-homepage = "https://github.com/kingbuzzman/django-squash"
+homepage = "https://github.com/metalcamp/django-squash"
+upstream = "https://github.com/kingbuzzman/django-squash"
 
 [tool.setuptools.packages.find]
 exclude = ["tests*", "docs*"]
@@ -156,10 +157,6 @@ show_missing = true
 [tool.coverage.html]
 show_contexts = true
 skip_covered = false
-
-[tool.pypi]
-repository = "https://upload.pypi.org/legacy/"
-username = "kingbuzzman"
 
 [tool.vulture]
 make_whitelist = false

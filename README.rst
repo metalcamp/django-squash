@@ -1,25 +1,27 @@
-.. image:: https://img.shields.io/pypi/v/django-squash.svg?style=flat
+.. image:: https://img.shields.io/pypi/v/django-squash-ng.svg?style=flat
     :alt: Supported PyPi Version
-    :target: https://pypi.python.org/pypi/django-squash
+    :target: https://pypi.org/project/django-squash-ng/
 
-.. image:: https://img.shields.io/pypi/pyversions/django-squash.svg
+.. image:: https://img.shields.io/pypi/pyversions/django-squash-ng.svg
     :alt: Supported Python versions
-    :target: https://pypi.python.org/pypi/django-squash
+    :target: https://pypi.org/project/django-squash-ng/
 
-.. image:: https://img.shields.io/pypi/djversions/django-squash.svg
+.. image:: https://img.shields.io/pypi/djversions/django-squash-ng.svg
     :alt: Supported Django versions
-    :target: https://pypi.org/project/django-squash/
+    :target: https://pypi.org/project/django-squash-ng/
 
-.. image:: https://codecov.io/gh/kingbuzzman/django-squash/branch/master/graph/badge.svg
+.. image:: https://codecov.io/gh/metalcamp/django-squash/branch/master/graph/badge.svg
     :alt: Coverage
-    :target: https://codecov.io/gh/kingbuzzman/django-squash
+    :target: https://codecov.io/gh/metalcamp/django-squash
 
-.. image:: https://img.shields.io/pypi/dm/django-squash
+.. image:: https://img.shields.io/pypi/dm/django-squash-ng
    :alt: PyPI - Downloads
-   :target: https://pypistats.org/packages/django-squash
+   :target: https://pypistats.org/packages/django-squash-ng
 
-django-squash
-========================
+django-squash-ng
+================
+
+``django-squash-ng`` is a maintained fork of `django-squash <https://github.com/kingbuzzman/django-squash>`_ by Javier Buzzi. It is a drop-in replacement: the Django app is still ``django_squash`` and the command is still ``squash_migrations``. Do not install it alongside ``django-squash``, as both provide the same ``django_squash`` package.
 
 "django-squash" is a migration enhancement built on top of Django_'s standard migration classes. It aims to eliminate bloat and slowness in migration processes by replacing certain commands. The vision and architecture of Django migrations remain unchanged.
 
@@ -38,7 +40,7 @@ You can read more about our motivation_ to creating this tool.
 Setup
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. ``pip install django-squash``
+1. ``pip install django-squash-ng``
 
 2. Add ``django_squash`` to your ``INSTALLED_APPS``.
 
