@@ -11,7 +11,7 @@ on:
         required: true
 
 env:
-  DEFAULT_PYTHON_VERSION: 3.13
+  DEFAULT_PYTHON_VERSION: 3.14
 
 jobs:
   prepare-matrix:
@@ -21,11 +21,11 @@ jobs:
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
       - name: Install the linters
@@ -139,15 +139,15 @@ jobs:
       matrix: ${{fromJson(needs.prepare-matrix.outputs.matrix)}}
     name: Python ${{ matrix.python-version }} - Django ${{ matrix.django-version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Cache pip
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-py-${{ matrix.python-version }}-dj-${{ matrix.django-version }}
@@ -184,7 +184,7 @@ jobs:
             ignore:Creating a LegacyVersion has been deprecated
             ignore:pkg_resources is deprecated as an API
       - name: Upload coverage artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           include-hidden-files: true
           if-no-files-found: error
@@ -206,21 +206,21 @@ jobs:
     name: Coverage
     if: success() || failure()
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.DEFAULT_PYTHON_VERSION }}
       - name: Install coverage
         run: pip install coverage diff-cover
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: downloaded_artifacts
       - name: Clean up temporary artifacts
-        uses: geekyeggo/delete-artifact@f275313e70c08f6120db482d7a6b98377786765b  # v5.1.0
+        uses: geekyeggo/delete-artifact@176a747ab7e287e3ff4787bf8a148716375ca118  # v6.0.0
         with:
           name: coverage_*
       - name: Combine coverage.py
@@ -229,7 +229,7 @@ jobs:
           # Used by codecov
           coverage xml
       - name: Upload single coverage artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           include-hidden-files: true
           if-no-files-found: error
@@ -240,7 +240,7 @@ jobs:
         run: |
           diff-cover coverage.xml --compare-branch origin/master --format github-annotations:warning
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         continue-on-error: true
         with:
           fail_ci_if_error: true
