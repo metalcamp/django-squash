@@ -187,7 +187,7 @@ class SquashMigrationAutodetector(MigrationAutodetectorBase):
 
                 migration.dependencies = new_dependencies
 
-    def create_deleted_models_migrations(self, loader, changes):
+    def create_deleted_models_migrations(self, loader, changes, ignore_apps):
         migrations_by_label = defaultdict(list)
         for (app, ident), _ in itertools.groupby(loader.disk_migrations.items(), lambda x: x[0]):
             migrations_by_label[app].append(ident)
@@ -197,6 +197,8 @@ class SquashMigrationAutodetector(MigrationAutodetectorBase):
                 migrations_by_label.pop(app_config.label)
 
         for app_label, migrations in migrations_by_label.items():
+            if app_label in ignore_apps:
+                continue
             subclass = type("Migration", (Migration,), {"operations": [], "dependencies": []})
             instance = subclass("temp", app_label)
             instance.replaces = migrations
@@ -211,7 +213,7 @@ class SquashMigrationAutodetector(MigrationAutodetectorBase):
         for app in ignore_apps:
             changes.pop(app, None)
 
-        self.create_deleted_models_migrations(real_loader, changes)
+        self.create_deleted_models_migrations(real_loader, changes, ignore_apps)
         self.convert_migration_references_to_objects(real_loader, changes, ignore_apps)
         self.rename_migrations(real_loader, graph, changes, migration_name)
         self.replace_current_migrations(real_loader, graph, changes)

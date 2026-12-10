@@ -436,6 +436,35 @@ def test_empty_models_migrations(migration_app_dir, call_squash_migrations):
     ]
 
 
+@pytest.mark.temporary_migration_module(module="app3.tests.migrations.moved", app_label="app3")
+def test_ignored_app_without_models(migration_app_dir, call_squash_migrations):
+    files_before = migration_app_dir.migration_files()
+
+    with pytest.raises(CommandError) as error:
+        call_squash_migrations("--ignore-app", "app3")
+
+    assert str(error.value) == "There are no migrations to squash."
+    assert migration_app_dir.migration_files() == files_before
+
+
+@pytest.mark.temporary_migration_module(module="app.tests.migrations.simple", app_label="app")
+@pytest.mark.temporary_migration_module2(module="app3.tests.migrations.moved", app_label="app3")
+def test_only_excludes_app_without_models(migration_app_dir, migration_app2_dir, call_squash_migrations):
+    class Person(models.Model):
+        name = models.CharField(max_length=10)
+        dob = models.DateField()
+
+        class Meta:
+            app_label = "app"
+
+    files_before = migration_app2_dir.migration_files()
+
+    call_squash_migrations("--only", "app")
+
+    assert "0004_squashed.py" in migration_app_dir.migration_files()
+    assert migration_app2_dir.migration_files() == files_before
+
+
 @pytest.mark.temporary_migration_module(module="app.tests.migrations.incorrect_name", app_label="app")
 def test_squashing_migration_incorrect_name(migration_app_dir, call_squash_migrations):
     """
