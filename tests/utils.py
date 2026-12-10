@@ -5,23 +5,12 @@ import importlib.util
 import inspect
 from pathlib import Path
 import sys
-
-import black
-import libcst
-
-try:
-    import tomllib
-
-    with open("pyproject.toml") as f:  # pragma: no cover
-        if "Programming Language :: Python :: 3.10" not in f.read():
-            raise Exception("Delete this try/except block and leave the just the 'import tomllib'.")
-except ImportError:  # pragma: no cover
-    # Python 3.10 does not support tomllib
-    import tomli as tomllib
-
+import tomllib
 import warnings
 
+import black
 from django import VERSION as _DJANGO_FULL_VERSION
+import libcst
 from packaging.version import Version
 
 

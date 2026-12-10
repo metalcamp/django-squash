@@ -10,25 +10,6 @@ import urllib.request
 import pytest
 
 from django_squash import __version__ as version
-from tests import utils
-
-if utils.is_pyvsupported("3.11"):
-    try:
-        from contextlib import chdir
-    except ImportError:
-        # Delete after python 3.10 is no longer supported (31 Oct 2026)
-        @contextlib.contextmanager
-        def chdir(path):
-            prev_cwd = os.getcwd()
-            os.chdir(path)
-            try:
-                yield
-            finally:
-                os.chdir(prev_cwd)
-
-else:
-    raise Exception("Remove this whole block please! and use contextlib.chdir instead.")
-
 
 SETTINGS_PY_DIFF = """\
 --- original.py	2024-03-19 13:32:55
@@ -79,8 +60,11 @@ def download_and_extract_tar(url):
         with open(f"{tmp_dir}/diff.patch", "w") as f:
             f.write(SETTINGS_PY_DIFF)
         os.system(f"patch {tmp_dir}/mysite/settings.py {tmp_dir}/diff.patch")
+        # The tutorial's migrations were generated with AutoField; Django 6.0+ defaults to BigAutoField
+        with open(f"{tmp_dir}/mysite/settings.py", "a") as f:
+            f.write("\nDEFAULT_AUTO_FIELD = 'django.db.models.AutoField'\n")
 
-        with chdir(tmp_dir):
+        with contextlib.chdir(tmp_dir):
             yield tmp_dir
 
 
